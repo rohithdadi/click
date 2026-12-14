@@ -107,9 +107,10 @@ command called `push`, it would accept `pus` as an alias (so long as it was uniq
             ctx.fail(f"Too many matches: {', '.join(sorted(matches))}")
 
         def resolve_command(self, ctx, args):
-            # always return the full command name
+            # always return the full command name; cmd is None when completing
+            # an unknown command
             _, cmd, args = super().resolve_command(ctx, args)
-            return cmd.name, cmd, args
+            return cmd.name if cmd else None, cmd, args
 ```
 
 It can be used like this:
